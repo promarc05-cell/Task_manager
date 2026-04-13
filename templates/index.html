@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Task Manager | Productivity Reimagined</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Feather Icons for a premium look -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-feather="zap"></i>
+                <span>TaskFlow</span>
+            </div>
+            
+            <div class="analytics-card">
+                <h3>Daily Efficiency</h3>
+                <div class="progress-ring">
+                    <svg width="120" height="120">
+                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                        <circle class="progress-ring__circle" stroke="url(#gradient)" stroke-width="8" stroke-dasharray="314.159" stroke-dashoffset="314.159" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff7eb3" />
+                                <stop offset="100%" stop-color="#7afcff" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="progress-text">
+                        <span id="efficiency-percent">0%</span>
+                    </div>
+                </div>
+                <p id="efficiency-summary">Boost your day!</p>
+            </div>
+
+            <nav class="calendar-nav">
+                <div class="calendar-header">
+                    <button id="prev-date"><i data-feather="chevron-left"></i></button>
+                    <h4 id="current-display-date">Today</h4>
+                    <button id="next-date"><i data-feather="chevron-right"></i></button>
+                </div>
+                <input type="date" id="date-picker" class="hidden-picker">
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <div>
+                    <h1 id="greeting">Hello, User!</h1>
+                    <p class="subtitle">Here's your productivity overview for <span id="header-date">...</span></p>
+                </div>
+                <button class="btn-add-large" id="open-modal">
+                    <i data-feather="plus"></i>
+                    Add Task
+                </button>
+            </header>
+
+            <section class="task-section">
+                <div class="section-header">
+                    <h2>Tasks</h2>
+                    <span class="task-count" id="task-count">0 tasks</span>
+                </div>
+                
+                <div id="task-list" class="task-list">
+                    <!-- Tasks will be injected here -->
+                    <div class="empty-state">
+                        <i data-feather="clipboard"></i>
+                        <p>No tasks for this day. Relax or add a new one!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Task Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">New Task</h3>
+                <button class="close-modal"><i data-feather="x"></i></button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label for="task-input">Task Title</label>
+                    <input type="text" id="task-input" placeholder="What needs to be done?" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-date">Date</label>
+                    <input type="text" id="task-date" placeholder="DD-MM-YYYY">
+                </div>
+                <button type="submit" class="btn-submit">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
